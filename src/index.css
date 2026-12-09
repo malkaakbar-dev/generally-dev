@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #07040d;
+    --purple-royal: #5a1fd1;
+    --violet-electric: #7b2cff;
+    --magenta-core: #e040ff;
+    --gold-white: #f5e6c8;
+    --text-primary: #f3eeff;
+    --text-muted: #9a8bb8;
+
+    /* Dynamic Glow Theme (updated live by Pick Your Glow) */
+    --glow: #00f0ff;
+    --glow-rgb: 0, 240, 255;
+    --glow-contrast: #07040d;
+  }
+
+  html {
+    background-color: #07040d;
+    color: #f3eeff;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: auto;
+  }
+
+  /* Custom cursor active state hides native cursor on fine pointers */
+  @media (hover: hover) and (pointer: fine) {
+    body.has-custom-cursor,
+    body.has-custom-cursor a,
+    body.has-custom-cursor button,
+    body.has-custom-cursor [role="button"] {
+      cursor: none;
+    }
+  }
+}
+
+.font-serif-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Brand Wordmark: Italic + Animated Shiny Sweep */
+.brand-wordmark-shiny {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background-image: linear-gradient(
+    112deg,
+    #f3eeff 0%,
+    #f5e6c8 26%,
+    var(--glow) 46%,
+    #ffffff 50%,
+    #e040ff 56%,
+    #f3eeff 78%,
+    #f5e6c8 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brandShineSweep 4.2s linear infinite;
+  filter: drop-shadow(0 0 12px rgba(var(--glow-rgb), 0.32));
+}
+
+@keyframes brandShineSweep {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+/* Slow Ken Burns zoom on luxury photography */
+.ken-burns-slow {
+  animation: kenBurnsDrift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes kenBurnsDrift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1%, -1.5%, 0);
+  }
+}
+
+/* Light shine sweep across media on hover or idle */
+.shine-sweep-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(245, 230, 200, 0.08) 42%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(var(--glow-rgb), 0.14) 58%,
+    transparent 78%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .shine-sweep-layer,
+.shine-sweep-active .shine-sweep-layer {
+  transform: translateX(140%) skewX(-18deg);
+}
+
+/* Matching Luxury Gradient Overlay (28% multiply/soft-light, lifts on hover) */
+.luxury-photo-tint {
+  background: linear-gradient(
+    155deg,
+    rgba(90, 31, 209, 0.32) 0%,
+    rgba(7, 4, 13, 0.28) 55%,
+    rgba(224, 64, 255, 0.22) 100%
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .luxury-photo-tint {
+  opacity: 0;
+}
+
+/* Hover Glitch / Chromatic Shimmer on Headings */
+.heading-glitch:hover {
+  animation: luxuryChromaticGlitch 0.36s steps(2, end);
+}
+
+@keyframes luxuryChromaticGlitch {
+  0% {
+    text-shadow: 2px 0 rgba(var(--glow-rgb), 0.7), -2px 0 rgba(224, 64, 255, 0.7);
+    transform: translate3d(0, 0, 0);
+  }
+  33% {
+    text-shadow: -3px 1px rgba(var(--glow-rgb), 0.85), 3px -1px rgba(224, 64, 255, 0.75);
+    transform: translate3d(1px, -1px, 0);
+  }
+  66% {
+    text-shadow: 2px -1px rgba(var(--glow-rgb), 0.7), -2px 1px rgba(245, 230, 200, 0.6);
+    transform: translate3d(-1px, 1px, 0);
+  }
+  100% {
+    text-shadow: 0 0 18px rgba(var(--glow-rgb), 0.35);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Marquee Infinite Ticker */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Neon Glow Ring Pulse for Hero Centerpiece */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 38s linear infinite;
+}
+
+/* Equalizer Bars */
+@keyframes eqBounce1 {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+@keyframes eqBounce2 {
+  0%, 100% { transform: scaleY(0.85); }
+  50% { transform: scaleY(0.28); }
+}
+@keyframes eqBounce3 {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(0.95); }
+}
+@keyframes eqBounce4 {
+  0%, 100% { transform: scaleY(0.92); }
+  50% { transform: scaleY(0.4); }
+}
+
+.eq-bar-1 { animation: eqBounce1 0.72s ease-in-out infinite; transform-origin: bottom; }
+.eq-bar-2 { animation: eqBounce2 0.58s ease-in-out infinite; transform-origin: bottom; }
+.eq-bar-3 { animation: eqBounce3 0.81s ease-in-out infinite; transform-origin: bottom; }
+.eq-bar-4 { animation: eqBounce4 0.65s ease-in-out infinite; transform-origin: bottom; }
+
+/* Hotspot diamond pulse */
+@keyframes hotspotPulse {
+  0% {
+    transform: scale(1) rotate(45deg);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.1) rotate(45deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+.hotspot-ring-pulse {
+  animation: hotspotPulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Outlined CTA Giant Text */
+.cta-outlined-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(243, 238, 255, 0.65);
+  transition: color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    -webkit-text-stroke-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-outlined-trigger:hover .cta-outlined-text,
+.cta-outlined-trigger:focus-visible .cta-outlined-text {
+  color: var(--glow);
+  -webkit-text-stroke-color: var(--glow);
+  filter: drop-shadow(0 0 36px rgba(var(--glow-rgb), 0.72));
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  .brand-wordmark-shiny,
+  .ken-burns-slow,
+  .marquee-track,
+  .animate-slow-spin,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3,
+  .eq-bar-4,
+  .hotspot-ring-pulse {
+    animation: none !important;
+  }
+  .brand-wordmark-shiny {
+    color: #f5e6c8;
+    background-image: none;
+  }
+  .shine-sweep-layer {
+    display: none;
+  }
+}

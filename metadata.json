@@ -1,0 +1,6 @@
+{
+  "name": "MALKA AKBAR — Haute Joaillerie & Atelier",
+  "description": "Cinematic luxury jewellery and sculpted evening bag house. Light, cut into legend.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
